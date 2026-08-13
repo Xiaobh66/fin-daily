@@ -1,0 +1,241 @@
+:root {
+  --bg: #f7f6f3;
+  --panel: #ffffff;
+  --ink: #1a1a1a;
+  --ink-2: #555;
+  --ink-3: #8a8a8a;
+  --line: #e6e3dc;
+  --accent: #0f766e;      /* 主强调色：深青 */
+  --accent-2: #c2703d;    /* 点缀色：暖橙，用于分类编号 */
+  --source: #6b7280;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+html { -webkit-text-size-adjust: 100%; }
+
+body {
+  background: var(--bg);
+  color: var(--ink);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC",
+    "Hiragino Sans GB", "Microsoft YaHei", "Source Han Sans SC", sans-serif;
+  line-height: 1.6;
+  font-size: 16px;
+}
+
+.page {
+  max-width: 760px;
+  margin: 0 auto;
+  padding: 48px 24px 80px;
+}
+
+/* ===== 顶部刊头 ===== */
+.masthead { text-align: center; padding-bottom: 32px; }
+
+.brand {
+  font-size: 44px;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  color: var(--ink);
+}
+
+.subtitle {
+  margin-top: 6px;
+  font-size: 14px;
+  color: var(--ink-3);
+  letter-spacing: 3px;
+}
+
+.vol {
+  margin-top: 26px;
+  font-size: 13px;
+  letter-spacing: 2px;
+  color: var(--accent);
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.cn-date {
+  margin-top: 8px;
+  font-size: 15px;
+  color: var(--ink-2);
+  font-family: "Songti SC", "SimSun", serif;
+  letter-spacing: 1px;
+}
+
+.meta-line {
+  margin-top: 8px;
+  font-size: 12px;
+  color: var(--ink-3);
+  letter-spacing: 2px;
+}
+
+/* ===== 日期导航 ===== */
+.date-nav {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  padding: 14px 0 4px;
+  border-top: 1px solid var(--line);
+}
+
+.date-nav button {
+  border: 1px solid var(--line);
+  background: transparent;
+  color: var(--ink-2);
+  font-size: 13px;
+  padding: 5px 14px;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: all .15s;
+}
+
+.date-nav button:hover { border-color: var(--ink-3); color: var(--ink); }
+
+.date-nav button.active {
+  background: var(--ink);
+  border-color: var(--ink);
+  color: #fff;
+}
+
+/* ===== 目录 ===== */
+.toc {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  justify-content: center;
+  margin: 22px 0 28px;
+}
+
+.toc a {
+  font-size: 13px;
+  color: var(--ink-2);
+  text-decoration: none;
+  padding: 4px 12px;
+  border-radius: 6px;
+  transition: all .15s;
+}
+
+.toc a:hover { background: var(--line); color: var(--ink); }
+
+.toc .num { color: var(--accent-2); font-weight: 600; margin-right: 4px; }
+
+/* ===== 分类区块 ===== */
+.section { margin-bottom: 44px; }
+
+.section-head {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  padding-bottom: 10px;
+  border-bottom: 2px solid var(--ink);
+  margin-bottom: 18px;
+}
+
+.section-num {
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--accent-2);
+  font-variant-numeric: tabular-nums;
+}
+
+.section-name { font-size: 20px; font-weight: 700; }
+
+.section-name-en {
+  font-size: 12px;
+  color: var(--ink-3);
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+}
+
+.section-count { margin-left: auto; font-size: 12px; color: var(--ink-3); }
+
+/* ===== 新闻条目 ===== */
+.item { padding: 16px 0; border-bottom: 1px solid var(--line); }
+
+.item:last-child { border-bottom: none; }
+
+.item-meta {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 12px;
+  color: var(--source);
+  margin-bottom: 6px;
+}
+
+.source-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--source);
+  flex-shrink: 0;
+}
+
+.item-source { font-weight: 500; }
+
+.item-title { font-size: 17px; font-weight: 600; line-height: 1.45; }
+
+.item-title a {
+  color: var(--ink);
+  text-decoration: none;
+  border-bottom: 1px solid transparent;
+  transition: border-color .15s;
+}
+
+.item-title a:hover { border-bottom-color: var(--accent); color: var(--accent); }
+
+.item-title-en {
+  margin-top: 3px;
+  font-size: 13px;
+  color: var(--ink-3);
+  line-height: 1.5;
+}
+
+.item-summary {
+  margin-top: 7px;
+  font-size: 14px;
+  color: var(--ink-2);
+  line-height: 1.7;
+}
+
+/* ===== 统计条 ===== */
+.stats {
+  margin-top: 48px;
+  padding: 22px 20px;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 28px;
+  justify-content: center;
+}
+
+.stat { text-align: center; }
+
+.stat .stat-num {
+  font-size: 26px;
+  font-weight: 700;
+  color: var(--accent);
+  font-variant-numeric: tabular-nums;
+}
+
+.stat .stat-label { font-size: 12px; color: var(--ink-3); }
+
+/* ===== 页脚 ===== */
+.footnote {
+  margin-top: 28px;
+  text-align: center;
+  font-size: 12px;
+  color: var(--ink-3);
+  line-height: 1.8;
+}
+
+.empty { text-align: center; color: var(--ink-3); padding: 40px 0; }
+
+@media (max-width: 520px) {
+  .page { padding: 36px 16px 60px; }
+  .brand { font-size: 34px; }
+}
